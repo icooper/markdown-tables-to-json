@@ -9,6 +9,10 @@ var obj_rows = _1.Extractor.extractObject(md_rows, 'rows');
 var json_cols = _1.Extractor.extract(md_cols, 'columns');
 var table_cols = _1.Extractor.extractTable(md_cols, 'columns');
 var obj_cols = _1.Extractor.extractObject(md_cols, 'columns');
+var records = _1.Extractor.extractRecords("\n| City  | Day |\n| ----- | --- |\n| Paris | Mon |\n| Paris | Tue |\n");
+if (JSON.stringify(records) !== JSON.stringify([{ City: 'Paris', Day: 'Mon' }, { City: 'Paris', Day: 'Tue' }])) {
+    throw new Error('Expected two records with both columns intact');
+}
 var passing = true;
 [
     { type: 'JSON strings', rows: json_rows, cols: json_cols },

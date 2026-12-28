@@ -100,6 +100,22 @@ var Extractor = (function (_super) {
         var extractor = Extractor.createExtractor(markdown, mode, lowercaseKeys);
         return extractor.objects;
     };
+    Extractor.extractRecords = function (markdown, mode, lowercaseKeys) {
+        if (lowercaseKeys === void 0) { lowercaseKeys = false; }
+        var table = Extractor.extractTable(markdown, mode);
+        if (!table || !table.length) {
+            return [];
+        }
+        var keys = table[0].map(function (key) { return lowercaseKeys ? key.toLowerCase() : key; });
+        return table.slice(1).map(function (cells) {
+            var record = Object.create(null);
+            keys.forEach(function (key, index) {
+                var _a;
+                record[key] = (_a = cells[index]) !== null && _a !== void 0 ? _a : '';
+            });
+            return record;
+        });
+    };
     Extractor.extractTable = function (markdown, mode, lowercaseKeys) {
         var tables = Extractor.extractAllTables(markdown, mode, lowercaseKeys);
         return tables.length > 0 ? tables[0] : null;

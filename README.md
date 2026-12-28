@@ -56,3 +56,13 @@ console.log(Extractor.extractObject(md_cols, 'columns', true));
 }
 ```
 
+## Tables with a single header row
+
+Use `Extractor.extractRecords(markdown)` to keep the first column as data, even
+when its values repeat. Each row becomes one record in the returned array.
+Pass `'columns'` as the second argument for headers down the left side.
+
+```javascript
+Extractor.extractRecords('City | Day\n--- | ---\nParis | Mon\nParis | Tue');
+// [{ City: 'Paris', Day: 'Mon' }, { City: 'Paris', Day: 'Tue' }]
+```

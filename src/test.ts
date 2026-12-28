@@ -38,6 +38,17 @@ let json_cols = Extractor.extract(md_cols, 'columns');
 let table_cols = Extractor.extractTable(md_cols, 'columns');
 let obj_cols = Extractor.extractObject(md_cols, 'columns');
 
+// A repeated value in the first column must not overwrite an earlier row.
+const records = Extractor.extractRecords(`
+| City  | Day |
+| ----- | --- |
+| Paris | Mon |
+| Paris | Tue |
+`);
+if (JSON.stringify(records) !== JSON.stringify([{ City: 'Paris', Day: 'Mon' }, { City: 'Paris', Day: 'Tue' }])) {
+    throw new Error('Expected two records with both columns intact');
+}
+
 // did we pass?
 let passing = true;
 

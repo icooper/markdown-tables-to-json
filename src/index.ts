@@ -177,6 +177,26 @@ export class Extractor extends Renderer {
     }
 
     /**
+     * Use the first row as field names and keep every data row in order.
+     * Use 'columns' for a table whose headers run down the first column.
+     */
+    static extractRecords(markdown: string, mode?: TableMode, lowercaseKeys = false): Record<string, string>[] {
+        const table = Extractor.extractTable(markdown, mode);
+        if (!table || !table.length) {
+            return [];
+        }
+
+        const keys = table[0].map(key => lowercaseKeys ? key.toLowerCase() : key);
+        return table.slice(1).map(cells => {
+            const record: Record<string, string> = Object.create(null);
+            keys.forEach((key, index) => {
+                record[key] = cells[index] ?? '';
+            });
+            return record;
+        });
+    }
+
+    /**
      * Extracts the first table in the provided Markdown input string.
      * @param {string} markdown Markdown input string
      * @param {string} [mode] `'rows'` or `'columns'`
